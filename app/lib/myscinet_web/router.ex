@@ -107,6 +107,8 @@ defmodule MySciNetWeb.Router do
     get "/storage", StorageController, :index
     get "/storage/project/:id", StorageController, :project
     get "/storage/project/:id/users.csv", StorageController, :project_users_csv
+    get "/storage/archive/:id", StorageController, :archive
+    get "/storage/archive/:id/users.csv", StorageController, :archive_users_csv
   end
 
   scope "/", MySciNetWeb do

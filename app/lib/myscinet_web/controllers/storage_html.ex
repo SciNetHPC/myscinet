@@ -59,6 +59,12 @@ defmodule MySciNetWeb.StorageHTML do
     end
   end
 
+  @doc "Percent of max used; 0 when there is no quota or a value is invalid (nil)."
+  def usage_percent(used, max) when is_integer(used) and is_integer(max) and max > 0,
+    do: round(100.0 * used / max)
+
+  def usage_percent(_used, _max), do: 0
+
   @doc "Format a value according to type (:bytes or :inodes)."
   def format_val(v, :bytes), do: human_bytes(v)
   def format_val(v, :inodes), do: human_inodes(v)
@@ -87,11 +93,22 @@ defmodule MySciNetWeb.StorageHTML do
         </div>
       </div>
 
+      <%!-- nil means the source data was invalid, distinct from 0 --%>
       <div class="text-xs text-base-content/50 mb-1">
-        {gettext("Used %{used} out of %{max}",
-          used: format_val(@used, @format),
-          max: format_val(@max, @format)
-        )}
+        <%= cond do %>
+          <% is_nil(@used) -> %>
+            <span class="text-warning">{gettext("Invalid usage data")}</span>
+          <% is_nil(@max) -> %>
+            {gettext("Used %{used}", used: format_val(@used, @format))}
+            <span class="text-warning">{gettext("(invalid quota)")}</span>
+          <% @max > 0 -> %>
+            {gettext("Used %{used} out of %{max}",
+              used: format_val(@used, @format),
+              max: format_val(@max, @format)
+            )}
+          <% true -> %>
+            {gettext("Used %{used} (no quota)", used: format_val(@used, @format))}
+        <% end %>
       </div>
     </div>
     """
@@ -99,7 +116,4 @@ defmodule MySciNetWeb.StorageHTML do
 
   def display_path(<<"/trillium_", rest::binary>>), do: "/" <> rest
   def display_path(path) when is_binary(path), do: path
-
-  def project_id_from_path(<<"/trillium_project/", id::binary>>), do: id
-  def project_id_from_path(_), do: nil
 end

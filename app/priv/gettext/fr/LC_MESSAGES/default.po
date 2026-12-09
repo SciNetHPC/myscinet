@@ -45,7 +45,7 @@ msgstr "Heure de soumission"
 #: lib/myscinet_web/controllers/allocation_html/show.html.heex:39
 #: lib/myscinet_web/controllers/job_html/index.html.heex:153
 #: lib/myscinet_web/controllers/job_html/show.html.heex:31
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:68
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:71
 #: lib/myscinet_web/controllers/user_html/show.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "User"
@@ -440,8 +440,8 @@ msgstr "Utilisateurs"
 
 #: lib/myscinet_web/components/layouts/root.html.heex:68
 #: lib/myscinet_web/components/layouts/root.html.heex:88
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:1
 #: lib/myscinet_web/controllers/storage_html/index.html.heex:1
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:1
 #: lib/myscinet_web/controllers/user_html/show.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Storage"
@@ -462,7 +462,7 @@ msgstr "Page %{page}"
 msgid "Previous"
 msgstr "Précédent"
 
-#: lib/myscinet_web/controllers/storage_html/index.html.heex:71
+#: lib/myscinet_web/controllers/storage_html/index.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "No storage information available."
 msgstr "Aucune information de stockage disponible."
@@ -477,7 +477,7 @@ msgstr "Nombre de fichiers"
 msgid "Path"
 msgstr "Chemin"
 
-#: lib/myscinet_web/controllers/storage_html.ex:91
+#: lib/myscinet_web/controllers/storage_html.ex:105
 #, elixir-autogen, elixir-format
 msgid "Used %{used} out of %{max}"
 msgstr "Utilisé %{used} sur %{max}"
@@ -488,31 +488,31 @@ msgid "Space"
 msgstr "Espace"
 
 #: lib/myscinet_web/controllers/storage_html.ex:26
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:41
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "%{val} B"
 msgstr "%{val}B"
 
 #: lib/myscinet_web/controllers/storage_html.ex:15
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:34
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "%{val} GiB"
 msgstr "%{val}Gio"
 
 #: lib/myscinet_web/controllers/storage_html.ex:23
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:36
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "%{val} KiB"
 msgstr "%{val}Kio"
 
 #: lib/myscinet_web/controllers/storage_html.ex:19
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:35
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "%{val} MiB"
 msgstr "%{val}Mio"
 
 #: lib/myscinet_web/controllers/storage_html.ex:11
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:33
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "%{val} TiB"
 msgstr "%{val}Tio"
@@ -721,37 +721,37 @@ msgstr "Utilisateur…"
 msgid "GPU DRAM Active [%]"
 msgstr "DRAM GPU active (%)"
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:176
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:194
 #, elixir-autogen, elixir-format
 msgid "Error loading data"
 msgstr "Erreur lors du chargement des données"
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:69
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Inodes"
 msgstr "Inodes"
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:70
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Inodes %"
 msgstr "Inodes %"
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:5
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "Loading per-user storage breakdown…"
 msgstr "Chargement de la répartition par utilisateur…"
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:71
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr "Taille"
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:72
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "Size %"
 msgstr "Taille %"
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:160
+#: lib/myscinet_web/controllers/storage_html/breakdown.html.heex:178
 #, elixir-autogen, elixir-format
 msgid "Total"
 msgstr "Total"
@@ -776,6 +776,11 @@ msgstr ""
 msgid "Read Lat"
 msgstr ""
 
+#: lib/myscinet_web/controllers/storage_html.ex:110
+#, elixir-autogen, elixir-format
+msgid "Used %{used} (no quota)"
+msgstr "Utilisé %{used} (sans quota)"
+
 #: lib/myscinet_web/controllers/page_html/home.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Write BW"
@@ -790,3 +795,18 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Write Lat"
 msgstr ""
+
+#: lib/myscinet_web/controllers/storage_html.ex:103
+#, elixir-autogen, elixir-format
+msgid "(invalid quota)"
+msgstr "(quota invalide)"
+
+#: lib/myscinet_web/controllers/storage_html.ex:100
+#, elixir-autogen, elixir-format
+msgid "Invalid usage data"
+msgstr "Données d'utilisation invalides"
+
+#: lib/myscinet_web/controllers/storage_html.ex:102
+#, elixir-autogen, elixir-format
+msgid "Used %{used}"
+msgstr "Utilisé %{used}"

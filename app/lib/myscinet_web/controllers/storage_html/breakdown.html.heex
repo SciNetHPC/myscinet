@@ -1,6 +1,6 @@
-<.header>{gettext("Storage")}: /project/{@project_id}</.header>
+<.header>{gettext("Storage")}: {@path}</.header>
 
-<div id="progress-container" class="my-8">
+<div id="progress-container" class="my-8" hidden={!@show_progress}>
   <p class="text-sm text-base-content/60 mb-3">
     {gettext("Loading per-user storage breakdown…")}
   </p>
@@ -26,9 +26,10 @@
 </div>
 
 <script>
-  const csvUrl = "/storage/project/<%= @project_id %>/users.csv";
+  const csvUrl = "<%= @csv_url %>";
 
   function humanBytes(b) {
+    if (b === null) return "—";
     const units = [
       [1024 ** 4, "<%= gettext("%{val} TiB", val: "") %>"],
       [1024 ** 3, "<%= gettext("%{val} GiB", val: "") %>"],
@@ -42,11 +43,13 @@
   }
 
   function humanPct(value, total) {
+    if (value === null) return "—";
     if (total === 0) return "—";
     return (100 * value / total).toFixed(1) + "%";
   }
 
   function humanInodes(n) {
+    if (n === null) return "—";
     if (n >= 1e9) return (n / 1e9).toFixed(2) + "G";
     if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
     if (n >= 1e3) return (n / 1e3).toFixed(2) + "K";
@@ -77,11 +80,17 @@
   let sortCol = "sum_size";
   let sortDir = -1; // -1 = descending, 1 = ascending
 
+  // an empty or non-numeric CSV value means invalid source data: null, not 0
+  function num(v) {
+    const n = Number(v);
+    return v === undefined || v.trim() === "" || !Number.isFinite(n) ? null : n;
+  }
+
   function rowSortValue(row, key) {
     if (key === "user") return (row.username || row.uid).toLowerCase();
-    if (key === "pct_inodes") return Number(row.num_inodes);
-    if (key === "pct_size") return Number(row.sum_size);
-    return Number(row[key]);
+    if (key === "pct_inodes") key = "num_inodes";
+    if (key === "pct_size") key = "sum_size";
+    return num(row[key]) ?? -Infinity;
   }
 
   function renderTable() {
@@ -116,13 +125,21 @@
     for (const row of sorted) {
       const tr = document.createElement("tr");
       tr.className = "border-t";
-      const inodes = Number(row.num_inodes), size = Number(row.sum_size);
-      tr.innerHTML =
-        `<td class="px-4 py-2 font-mono">${row.username || row.uid}</td>` +
-        `<td class="px-4 py-2 text-right font-mono">${humanInodes(inodes)}</td>` +
-        `<td class="px-4 py-2 text-right font-mono">${humanPct(inodes, totalInodes)}</td>` +
-        `<td class="px-4 py-2 text-right font-mono">${humanBytes(size)}</td>` +
-        `<td class="px-4 py-2 text-right font-mono">${humanPct(size, totalSize)}</td>`;
+      const inodes = num(row.num_inodes), size = num(row.sum_size);
+      // textContent, not innerHTML: CSV values come from other systems
+      const cells = [
+        ["px-4 py-2 font-mono", row.username || row.uid],
+        ["px-4 py-2 text-right font-mono", humanInodes(inodes)],
+        ["px-4 py-2 text-right font-mono", humanPct(inodes, totalInodes)],
+        ["px-4 py-2 text-right font-mono", humanBytes(size)],
+        ["px-4 py-2 text-right font-mono", humanPct(size, totalSize)],
+      ];
+      for (const [cls, text] of cells) {
+        const td = document.createElement("td");
+        td.className = cls;
+        td.textContent = text;
+        tr.appendChild(td);
+      }
       tbody.appendChild(tr);
     }
   }
@@ -133,10 +150,11 @@
   const totalMs = 13600;
   const step = 100 / (totalMs / tickMs);
 
-  const timer = setInterval(() => {
+  // fake progress for slow sources; clearInterval(null) is a no-op
+  const timer = <%= @show_progress %> ? setInterval(() => {
     progress = Math.min(progress + step, 100);
     progressBar.value = progress;
-  }, tickMs);
+  }, tickMs) : null;
 
   fetch(csvUrl)
     .then(response => {
@@ -150,8 +168,8 @@
       allRows = parseCSV(text);
 
       for (const row of allRows) {
-        totalInodes += Number(row.num_inodes);
-        totalSize += Number(row.sum_size);
+        totalInodes += num(row.num_inodes) ?? 0;
+        totalSize += num(row.sum_size) ?? 0;
       }
 
       const tfoot = document.getElementById("table-foot");

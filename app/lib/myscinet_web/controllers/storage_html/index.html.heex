@@ -18,24 +18,25 @@
       <tbody>
         <%= for map <- @storage do %>
           <% display_path = display_path(map[:path]) %>
-          <% project_id = project_id_from_path(map[:path]) %>
+          <% detail_url =
+            cond do
+              map[:project] -> ~p"/storage/project/#{map.project}"
+              map[:archive] -> ~p"/storage/archive/#{map.archive}"
+              true -> nil
+            end %>
 
           <% used_capacity = map[:used_capacity] %>
           <% max_capacity = map[:soft_limit] %>
-          <% percent_capacity =
-            if max_capacity > 0, do: round(100.0 * used_capacity / max_capacity), else: 0 %>
+          <% percent_capacity = usage_percent(used_capacity, max_capacity) %>
           <% used_inodes = map[:used_inodes] %>
           <% max_inodes = map[:soft_limit_inodes] %>
-          <% percent_inodes =
-            if max_inodes > 0, do: round(100.0 * used_inodes / max_inodes), else: 0 %>
+          <% percent_inodes = usage_percent(used_inodes, max_inodes) %>
 
           <tr class="border-t">
             <td class="px-4 py-3 align-top whitespace-nowrap">
               <div class="font-semibold">
-                <%= if project_id && MySciNetWeb.Permissions.is_staff_user?(@conn) do %>
-                  <a href={~p"/storage/project/#{project_id}"} class="link link-primary">
-                    {display_path}
-                  </a>
+                <%= if detail_url && MySciNetWeb.Permissions.is_staff_user?(@conn) do %>
+                  <a href={detail_url} class="link link-primary">{display_path}</a>
                 <% else %>
                   {display_path}
                 <% end %>
@@ -45,7 +46,7 @@
               <% end %>
             </td>
 
-            <td class="px-4 py-3 align-to">
+            <td class="px-4 py-3 align-top">
               <.usagebar
                 percent={percent_capacity}
                 used={used_capacity}
