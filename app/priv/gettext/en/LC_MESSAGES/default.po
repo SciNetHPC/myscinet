@@ -45,7 +45,7 @@ msgstr ""
 #: lib/myscinet_web/controllers/allocation_html/show.html.heex:39
 #: lib/myscinet_web/controllers/job_html/index.html.heex:153
 #: lib/myscinet_web/controllers/job_html/show.html.heex:31
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:67
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:68
 #: lib/myscinet_web/controllers/user_html/show.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "User"
@@ -488,31 +488,31 @@ msgid "Space"
 msgstr ""
 
 #: lib/myscinet_web/controllers/storage_html.ex:26
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:40
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "%{val} B"
 msgstr ""
 
 #: lib/myscinet_web/controllers/storage_html.ex:15
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:33
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "%{val} GiB"
 msgstr ""
 
 #: lib/myscinet_web/controllers/storage_html.ex:23
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:35
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "%{val} KiB"
 msgstr ""
 
 #: lib/myscinet_web/controllers/storage_html.ex:19
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:34
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "%{val} MiB"
 msgstr ""
 
 #: lib/myscinet_web/controllers/storage_html.ex:11
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:32
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "%{val} TiB"
 msgstr ""
@@ -522,32 +522,33 @@ msgstr ""
 msgid "0 B"
 msgstr ""
 
-#: lib/myscinet_web/controllers/page_html/home.html.heex:70
+#: lib/myscinet_web/controllers/page_html/home.html.heex:106
 #, elixir-autogen, elixir-format
 msgid "Days of Work"
 msgstr ""
 
-#: lib/myscinet_web/controllers/page_html/home.html.heex:66
+#: lib/myscinet_web/controllers/page_html/home.html.heex:102
 #, elixir-autogen, elixir-format
 msgid "Jobs in Queue"
 msgstr ""
 
-#: lib/myscinet_web/controllers/page_html/home.html.heex:76
+#: lib/myscinet_web/controllers/page_html/home.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "Login Nodes"
 msgstr ""
 
-#: lib/myscinet_web/controllers/page_html/home.html.heex:45
+#: lib/myscinet_web/controllers/page_html/home.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Online"
 msgstr ""
 
-#: lib/myscinet_web/controllers/page_html/home.html.heex:47
+#: lib/myscinet_web/controllers/page_html/home.html.heex:83
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Stale"
 msgstr ""
 
-#: lib/myscinet_web/controllers/page_html/home.html.heex:53
+#: lib/myscinet_web/controllers/page_html/home.html.heex:24
+#: lib/myscinet_web/controllers/page_html/home.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Utilization"
 msgstr ""
@@ -720,37 +721,72 @@ msgstr ""
 msgid "GPU DRAM Active [%]"
 msgstr ""
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:175
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:176
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Error loading data"
 msgstr ""
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:68
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:69
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Inodes"
 msgstr ""
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:69
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Inodes %"
 msgstr ""
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:4
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "Loading per-user storage breakdown…"
 msgstr ""
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:70
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr ""
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:71
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Size %"
 msgstr ""
 
-#: lib/myscinet_web/controllers/storage_html/project.html.heex:159
+#: lib/myscinet_web/controllers/storage_html/project.html.heex:160
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Total"
+msgstr ""
+
+#: lib/myscinet_web/controllers/page_html/home.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "Capacity"
+msgstr ""
+
+#: lib/myscinet_web/controllers/page_html/home.html.heex:42
+#, elixir-autogen, elixir-format
+msgid "Read BW"
+msgstr ""
+
+#: lib/myscinet_web/controllers/page_html/home.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "Read IOPS"
+msgstr ""
+
+#: lib/myscinet_web/controllers/page_html/home.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Read Lat"
+msgstr ""
+
+#: lib/myscinet_web/controllers/page_html/home.html.heex:46
+#, elixir-autogen, elixir-format
+msgid "Write BW"
+msgstr ""
+
+#: lib/myscinet_web/controllers/page_html/home.html.heex:54
+#, elixir-autogen, elixir-format
+msgid "Write IOPS"
+msgstr ""
+
+#: lib/myscinet_web/controllers/page_html/home.html.heex:62
+#, elixir-autogen, elixir-format
+msgid "Write Lat"
 msgstr ""
