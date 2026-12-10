@@ -23,12 +23,17 @@ defmodule MySciNetWeb.StorageController do
 
     {:ok, %{groups: groups}} = MySciNet.LDAP.user_info(username)
 
+    # Slurm accounts only exist once a user has used a cluster, so PIs who
+    # never log in have none; their LDAP (unix) groups are what grant access
+    # to /project and /archive. Groups without storage simply yield no row.
+    memberships = Enum.uniq(allocations ++ groups)
+
     with {:ok, personal} <-
            du_storage(["du:trillium_home:#{username}", "du:trillium_scratch:#{username}"]),
-         {:ok, projects} <- project_storage(allocations),
+         {:ok, projects} <- project_storage(memberships),
          {:ok, specials} <- du_storage(special_keys(username, groups)) do
       # archive is secondary: if it fails, its rows are just left out
-      storage = personal ++ projects ++ specials ++ archive_storage(allocations)
+      storage = personal ++ projects ++ specials ++ archive_storage(memberships)
       render(conn, :index, storage: storage)
     else
       error ->
@@ -195,13 +200,13 @@ defmodule MySciNetWeb.StorageController do
   end
 
   # HPSS tape (/archive) usage, one row per accounting group whose name is
-  # one of the user's allocations (same membership rule as /project), in
-  # the same shape and order as project_storage.
+  # one of the user's memberships (as for /project rows), in the same shape
+  # and order as project_storage.
   defp archive_storage([]), do: []
 
-  defp archive_storage(allocations) do
+  defp archive_storage(memberships) do
     with {:ok, gids} <- archive_gids_by_name(),
-         keys = for(name <- allocations, gid = gids[name], do: "hpss:group:#{gid}"),
+         keys = for(name <- memberships, gid = gids[name], do: "hpss:group:#{gid}"),
          {:ok, groups} <- MySciNet.Redis.hgetalls(keys, fn _k, v -> v end) do
       groups
       |> Enum.reject(&(map_size(&1) == 0))
@@ -263,9 +268,9 @@ defmodule MySciNetWeb.StorageController do
     end
   end
 
-  # /project rows, one per allocation, sorted by name descending (rrg- before def-)
-  defp project_storage(allocations) do
-    names = Enum.sort(allocations, :desc)
+  # /project rows, one per group, sorted by name descending (rrg- before def-)
+  defp project_storage(memberships) do
+    names = Enum.sort(memberships, :desc)
 
     with {:ok, hashes} <-
            MySciNet.Redis.hgetalls(
