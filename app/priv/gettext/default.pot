@@ -71,14 +71,9 @@ msgstr ""
 msgid "Sign in"
 msgstr ""
 
-#: lib/myscinet_web/controllers/login_controller.ex:26
+#: lib/myscinet_web/controllers/login_controller.ex:25
 #, elixir-autogen, elixir-format
 msgid "Invalid username or password."
-msgstr ""
-
-#: lib/myscinet_web/controllers/login_controller.ex:14
-#, elixir-autogen, elixir-format
-msgid "Login successful!"
 msgstr ""
 
 #: lib/myscinet_web/controllers/login_html/new.html.heex:13
@@ -267,7 +262,7 @@ msgstr ""
 msgid "Sign out"
 msgstr ""
 
-#: lib/myscinet_web/controllers/login_controller.ex:36
+#: lib/myscinet_web/controllers/login_controller.ex:35
 #, elixir-autogen, elixir-format
 msgid "Signed out %{user}"
 msgstr ""

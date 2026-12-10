@@ -11,7 +11,6 @@ defmodule MySciNetWeb.LoginController do
         redirect_to = get_session(conn, :redirect_to) || ~p"/"
 
         conn
-        |> put_flash(:info, gettext("Login successful!"))
         |> delete_session(:redirect_to)
         |> put_session(:current_user, info)
         |> redirect(to: redirect_to)
