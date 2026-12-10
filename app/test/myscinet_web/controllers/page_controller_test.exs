@@ -3,6 +3,7 @@ defmodule MySciNetWeb.PageControllerTest do
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "Peace of mind from prototype to production"
+    # renders (with a flash) even when the cluster stats can't be loaded
+    assert html_response(conn, 200) =~ "my.SciNet"
   end
 end

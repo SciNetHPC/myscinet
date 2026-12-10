@@ -13,6 +13,7 @@ config :myscinet, MySciNet.Repo,
 # you can enable the server option below.
 config :myscinet, MySciNetWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: 4002],
+  secret_key_base: "test-only-secret-key-base-not-used-anywhere-else-0123456789abcdef",
   server: false
 
 # Print only warnings and errors during test

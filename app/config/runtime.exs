@@ -21,7 +21,10 @@ if System.get_env("PHX_SERVER") do
 end
 
 # The secret key base is used to sign/encrypt cookies and other secrets.
-config :myscinet, MySciNetWeb.Endpoint, secret_key_base: System.get_env("SECRET_KEY_BASE")
+# start.sh generates one; tests use the fixed one in config/test.exs.
+if secret_key_base = System.get_env("SECRET_KEY_BASE") do
+  config :myscinet, MySciNetWeb.Endpoint, secret_key_base: secret_key_base
+end
 
 maybe_ipv6 = if System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: []
 
